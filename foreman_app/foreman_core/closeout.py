@@ -104,7 +104,7 @@ async def build_closeout(store: MemoryStore, job_id: str) -> dict[str, Any]:
 
     money = {
         "diagnostic_fee": {
-            "typical_range": "$99–$159",
+            "typical_range": "set by the company at booking",   # no invented amounts in a document a person reads (ORCH-2511B 26.11)
             "credited_toward_repair": "per company policy — set at booking",
         },
         "labor": {
@@ -226,7 +226,7 @@ def _body_sections(c: dict[str, Any]) -> str:
                f'<td>{_esc(c["estimate"].get("hours", "—"))} h</td></tr>'
                f'<tr><td class="k">Parts</td><td>{parts}</td></tr></table>')
     else:
-        est = '<p><span class="unknown">Estimate pending</span> — scope not yet closed.</p>'
+        est = '<p><span class="unknown">Scope pending</span> — not yet closed.</p>'
 
     flags_html = ""
     if c["flags"]["a2l"]:
@@ -256,7 +256,7 @@ def _body_sections(c: dict[str, Any]) -> str:
         f'<tr><td class="k">Labor + service call</td><td>Billable. '
         f'{_esc(m["labor"]["note"])}</td></tr>'
         f'<tr><td class="k">Diagnostic fee</td>'
-        f'<td>{_esc(m["diagnostic_fee"]["typical_range"])} — credited toward '
+        f'<td>{_esc(m["diagnostic_fee"]["typical_range"])}; credited toward '
         f'repair: {_esc(m["diagnostic_fee"]["credited_toward_repair"])}</td></tr>'
         f'<tr><td class="k">Core charge</td><td>{_esc(m["core_charge"]["note"])}'
         f'</td></tr></table>')
@@ -286,7 +286,7 @@ def _body_sections(c: dict[str, Any]) -> str:
     return (
         f'<h2>Equipment — verified facts</h2><table>{eq_rows}{issue_row}</table>'
         f'{flags_html}'
-        f'<h2>Estimate</h2>{est}'
+        f'<h2>Scope</h2>{est}'
         f'<h2>Money</h2>{money_html}'
         f'<h2>Compliance</h2>{comp_html}'
         f'{deferred_html}'
@@ -297,10 +297,9 @@ def _body_sections(c: dict[str, Any]) -> str:
 def render_homeowner_html(c: dict[str, Any]) -> str:
     return (
         f'<!doctype html><meta charset="utf-8">'
-        f'<title>Job {_esc(c["job_id"])} — Estimate</title><style>{_CSS}</style>'
-        f'<h1>Repair estimate — Job {_esc(c["job_id"])}</h1>'
-        f'<p class="meta">Generated {_esc(c["generated_at"][:10])} · '
-        f'Quote valid until {_esc(c["quote_valid_until"][:10])}</p>'
+        f'<title>Job {_esc(c["job_id"])} — Job record</title><style>{_CSS}</style>'
+        f'<h1>Job record — Job {_esc(c["job_id"])}</h1>'
+        f'<p class="meta">Generated {_esc(c["generated_at"][:10])}</p>'
         + _body_sections(c))
 
 
@@ -311,7 +310,7 @@ def render_decider_html(c: dict[str, Any]) -> str:
         f'<style>{_CSS}</style>'
         f'<h1>Approval requested — Job {_esc(c["job_id"])}</h1>'
         f'<p class="meta">Prepared for the absent decision-maker. '
-        f'Price valid until <b>{_esc(c["quote_valid_until"][:10])}</b>.</p>'
+        f'Scope valid until <b>{_esc(c["quote_valid_until"][:10])}</b>; the price comes from the company.</p>'
         f'<div class="advisory">Evidence photos from the site visit are '
         f'attached to the job record; every fact below passed the fleet\'s '
         f'write-gate verification.</div>'
