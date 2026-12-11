@@ -27,7 +27,7 @@ from google.adk.runners import Runner
 from google.adk.sessions import DatabaseSessionService
 from google.genai import types
 
-DB_URL = "postgresql+asyncpg://oskolamicheal@localhost:5432/foreman_spike"
+DB_URL = "postgresql+asyncpg://foreman@localhost:5432/foreman_spike"
 MODEL = "gemini-3.6-flash"
 APP = "foreman_spike"
 USER = "mikhail"

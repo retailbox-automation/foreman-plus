@@ -16,7 +16,7 @@ from foreman_app.foreman_core.memory import MemoryStore
 from foreman_app.foreman_core.gate import WriteGate, Proposal, Verdict
 
 DB_URL = os.environ.get("FOREMAN_TEST_DB_URL",
-                        "postgresql://oskolamicheal@localhost:5432/foreman_core_test")
+                        "postgresql://foreman@localhost:5432/foreman_core_test")
 REPO = Path(__file__).resolve().parents[1]
 
 

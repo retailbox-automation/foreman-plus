@@ -21,7 +21,7 @@ from foreman_app.foreman_core.closeout import (
     authorization_json,
 )
 
-DB_URL = "postgresql://oskolamicheal@localhost:5432/foreman_core_test"
+DB_URL = "postgresql://foreman@localhost:5432/foreman_core_test"
 
 JOB = "J-CLOSE1"
 SUBJ = f"job:{JOB}"

@@ -11,7 +11,7 @@ from foreman_app.foreman_core.db import create_pool, apply_schema
 from foreman_app.foreman_core.memory import MemoryStore
 from foreman_app.foreman_core.gate import WriteGate, Proposal, Verdict
 
-DB_URL = "postgresql://oskolamicheal@localhost:5432/foreman_core_test"
+DB_URL = "postgresql://foreman@localhost:5432/foreman_core_test"
 
 exporter = InMemorySpanExporter()
 provider = TracerProvider()

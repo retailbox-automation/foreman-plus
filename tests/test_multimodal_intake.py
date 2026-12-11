@@ -27,7 +27,7 @@ if os.environ.get("GOOGLE_GENAI_USE_VERTEXAI", "").lower() not in ("1", "true", 
     # legacy key path (prepay-billed); Vertex mode uses ADC from .env instead
     os.environ["GOOGLE_API_KEY"] = os.environ["GEMINI_API_KEY"]
     os.environ["GOOGLE_GENAI_USE_VERTEXAI"] = "FALSE"
-os.environ["FOREMAN_DB_URL"] = "postgresql://oskolamicheal@localhost:5432/foreman_core_test"
+os.environ["FOREMAN_DB_URL"] = "postgresql://foreman@localhost:5432/foreman_core_test"
 
 from google.adk.runners import Runner  # noqa: E402
 from google.adk.sessions import DatabaseSessionService  # noqa: E402
@@ -36,7 +36,7 @@ from google.genai import types  # noqa: E402
 from foreman_app.agent import root_agent  # noqa: E402
 from foreman_app import runtime  # noqa: E402
 
-SESSIONS_DB = "postgresql+asyncpg://oskolamicheal@localhost:5432/foreman_core_test"
+SESSIONS_DB = "postgresql+asyncpg://foreman@localhost:5432/foreman_core_test"
 
 
 @pytest_asyncio.fixture

@@ -314,8 +314,7 @@ Google **no longer publishes a static rate-limit table** on
 on a variety of factors (such as your usage tier) and can be viewed in Google
 AI Studio"* and links to `https://aistudio.google.com/rate-limit` (a live
 per-account dashboard, not fetchable via WebFetch — needs an authenticated
-browser session). **Action: check that URL logged in as `oskola7@gmail.com`
-in chrome-qa (:9224) for Foreman+'s actual current RPM/TPM/RPD**, don't guess.
+browser session). **Action: check that URL logged in with the project's Google account for Foreman+'s actual current RPM/TPM/RPD**, don't guess.
 What IS published (pricing page, spend-based tiers):
 - **Tier 1**: billing account linked, **$250/month spend cap**, "$10 over a
   10-minute window" spend-based rate limit mentioned.
@@ -382,7 +381,7 @@ arg, 403 permission/key-scope, 404 model not found) — those aren't retryable.
 ## Open items / UNVERIFIED — do not ship on these without a live check
 1. **Numeric RPM/TPM/RPD for Foreman+'s actual tier** — not published statically
    by Google anymore; must be read from the authenticated AI Studio rate-limit
-   dashboard (`aistudio.google.com/rate-limit`) under `oskola7@gmail.com`.
+   dashboard (`aistudio.google.com/rate-limit`) under the project's Google account.
 2. **gemini-3.7-flash and gemini-3.5-flash context/output caps** — not fetched
    this pass (only 3.6-flash and 3.5-flash-lite were pulled from their model pages).
 3. **Knowledge cutoff dates** for 3.6-flash / 3.5-flash-lite — not published on

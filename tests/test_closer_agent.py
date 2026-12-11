@@ -12,7 +12,7 @@ from foreman_app.foreman_core.memory import MemoryStore
 from foreman_app.foreman_core.gate import WriteGate, Proposal, Verdict
 from foreman_app.foreman_core.tools import make_closeout_tool
 
-DB_URL = "postgresql://oskolamicheal@localhost:5432/foreman_core_test"
+DB_URL = "postgresql://foreman@localhost:5432/foreman_core_test"
 
 
 class ApproveAll:

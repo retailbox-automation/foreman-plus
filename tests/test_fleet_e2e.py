@@ -20,7 +20,7 @@ if os.environ.get("GOOGLE_GENAI_USE_VERTEXAI", "").lower() not in ("1", "true", 
     os.environ["GOOGLE_API_KEY"] = os.environ["GEMINI_API_KEY"]
     os.environ["GOOGLE_GENAI_USE_VERTEXAI"] = "FALSE"
 os.environ.setdefault("FOREMAN_DB_URL",
-                       "postgresql://oskolamicheal@localhost:5432/foreman_core_test")
+                       "postgresql://foreman@localhost:5432/foreman_core_test")
 
 from google.adk.runners import Runner  # noqa: E402
 from google.adk.sessions import InMemorySessionService  # noqa: E402

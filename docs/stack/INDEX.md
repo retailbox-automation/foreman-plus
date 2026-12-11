@@ -29,5 +29,5 @@
 
 ## Открытые действия (из гэпов критика)
 - [ ] **Спайк: мультимодалка ЧЕРЕЗ ADK Runner** (фото+аудио в `new_message` → сериализация Blob в DatabaseSessionService) — самая рискованная непроверенная точка стека; сырой genai-вызов проверен 18.08, ADK-путь НЕТ.
-- [ ] Реальные rate-limits смотреть на aistudio.google.com/rate-limit под oskola7 (статических цифр Google больше не публикует) — ДО нагрузочного демо.
+- [ ] Реальные rate-limits смотреть на aistudio.google.com/rate-limit под Google-аккаунтом проекта (статических цифр Google больше не публикует) — ДО нагрузочного демо.
 - [ ] При подъёме `max-instances` >1 — retry-паттерн на `StaleSessionError` (optimistic concurrency DatabaseSessionService) — риск на судейском демо.
