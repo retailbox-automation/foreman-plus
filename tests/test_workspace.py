@@ -144,9 +144,9 @@ from dashboard.workspace import money_text
 
 
 def test_money_text_flattens_closeout_dicts():
-    assert money_text("diagnostic_fee", {"typical_range": "$99–$159",
+    assert money_text("diagnostic_fee", {"typical_range": "set by the company at booking",
                       "credited_toward_repair": "per company policy — set at booking"}) \
-        == "$99–$159 · credited toward repair: per company policy — set at booking"
+        == "set by the company at booking · credited toward repair: per company policy — set at booking"
     assert money_text("labor", {"billable": True, "note": "Labor is billable."}) == "Billable · Labor is billable."
     assert money_text("parts_warranty", {"status": "advisory", "registration_status": "UNKNOWN",
                       "coverage": "5 years base parts", "confirmed_by": "manufacturer lookup"}) \

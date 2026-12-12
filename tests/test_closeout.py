@@ -300,3 +300,31 @@ async def test_non_dict_estimate_json_degrades_to_unknown(store):
     assert c["estimate"] is None
     assert "estimate" in c["unknowns"]
     render_homeowner_html(c)  # must not raise
+
+
+# ---------------------------------------------------------------- no invented money (ORCH-2511B 26.11, reg:97e89f68)
+
+import re as _re
+
+_MONEY = _re.compile(r"\$\s?\d")
+
+
+@pytest.mark.asyncio
+async def test_documents_for_people_carry_no_invented_amounts(store):
+    await seed_job(store)
+    c = await build_closeout(store, JOB)
+    for html in (render_homeowner_html(c), render_decider_html(c)):
+        assert not _MONEY.search(html), _MONEY.search(html).group(0)
+        low = html.lower()
+        assert "repair estimate" not in low
+        assert "quote valid" not in low
+        assert "price valid" not in low
+    assert not _MONEY.search(json.dumps(authorization_json(c), ensure_ascii=False))
+    assert not _MONEY.search(json.dumps(c["money"], ensure_ascii=False))
+
+
+@pytest.mark.asyncio
+async def test_homeowner_record_keeps_scope_hours_and_parts(store):
+    await seed_job(store, parts=["thermostat", "element"])
+    html = render_homeowner_html(await build_closeout(store, JOB))
+    assert "<h2>Scope</h2>" in html and "3 h" in html and "thermostat" in html
